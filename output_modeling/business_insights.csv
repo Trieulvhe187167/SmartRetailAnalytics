@@ -1,0 +1,6 @@
+﻿business_insight
+Best model được chọn theo recall: Decision Tree.
+Feature nổi bật nhất của model: num__Recency.
+"Recency tăng thường làm xác suất churn tăng, cần kiểm tra dấu của coefficient nếu best model là Logistic Regression."
+Frequency và Monetary cao thường liên quan đến khả năng quay lại tốt hơn.
+"Country được one-hot encode, vì vậy có thể so sánh xu hướng churn giữa các thị trường nếu một số biến country lọt vào top importance."

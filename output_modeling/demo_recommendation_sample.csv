@@ -1,0 +1,11 @@
+source,recommendation,description,score,reason,confidence,lift
+country_rule,22699,22699: ROSES REGENCY TEACUP AND SAUCER,101.47590523986834,Basket match: 22697 -> 22699,0.8218390804597702,19.29199719389132
+country_cluster_top_products,22423,REGENCY CAKESTAND 3 TIER,99.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,85123A,WHITE HANGING HEART T-LIGHT HOLDER,98.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,47566,PARTY BUNTING,97.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,21621,VINTAGE UNION JACK BUNTING,96.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,22084,PAPER CHAIN KIT EMPIRE,95.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,79321,CHILLI LIGHTS,94.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,22960,JAM MAKING SET WITH JARS,93.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,22171,3 HOOK PHOTO SHELF ANTIQUE WHITE,92.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,
+country_cluster_top_products,21915,RED  HARMONICA IN BOX,91.0,Top product for Country=United Kingdom Cluster=At Risk / Low Value,,

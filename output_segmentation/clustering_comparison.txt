@@ -1,0 +1,6 @@
+K-Means vs DBSCAN
+=================
+K-Means K: 4
+K-Means silhouette: 0.2530
+DBSCAN clusters (excluding outliers): 3
+DBSCAN outlier rate: 0.0761

@@ -1,0 +1,10 @@
+Customer Segmentation Summary
+=============================
+Chosen K: 4
+Silhouette score: 0.2530
+
+Cluster names:
+- Cluster 0.0: Loyal / Regular
+- Cluster 1.0: Potential / Growing
+- Cluster 2.0: Champions / VIP
+- Cluster 3.0: At Risk / Low Value

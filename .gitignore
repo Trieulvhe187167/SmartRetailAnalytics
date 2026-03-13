@@ -1,0 +1,52 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+!.env.sample
+*.secret
+*.secrets
+*.key
+*.pem
+*.p12
+*.crt
+*.cer
+*.pfx
+id_rsa
+id_ed25519
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter and notebook artifacts
+.ipynb_checkpoints/
+
+# Dependency directories
+node_modules/
+bower_components/
+
+# Build, logs, and test artifacts
+build/
+dist/
+site/
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE and OS files
+.vscode/
+.idea/
+.qodo/
+.DS_Store
+Thumbs.db

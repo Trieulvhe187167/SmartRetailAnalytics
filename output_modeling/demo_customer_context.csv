@@ -1,0 +1,2 @@
+CustomerID,Country,Recency,Frequency,Monetary,AvgOrderValue,AvgBasketSize,Cluster,ClusterName,PCA1,PCA2
+12346,United Kingdom,326,1,876.0,876.0,1.0,3,At Risk / Low Value,-1.3378245457983846,0.4907099358912297

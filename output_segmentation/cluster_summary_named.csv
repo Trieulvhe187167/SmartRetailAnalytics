@@ -1,0 +1,5 @@
+Cluster,ClusterName,Recency,Frequency,Monetary,AvgOrderValue,AvgBasketSize,Count,Percentage
+0,Loyal / Regular,66.32,2.3,1083.24,510.95,33.33,1489,34.32
+1,Potential / Growing,61.12,2.26,371.4,169.62,9.74,1022,23.56
+2,Champions / VIP,25.46,11.46,5917.22,458.81,20.64,1023,23.58
+3,At Risk / Low Value,266.36,1.32,322.92,253.95,15.7,804,18.53
