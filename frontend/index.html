@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Retail Analytics</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <section id="publicShell" class="store-shell">
+    <header class="store-header public-header">
+      <div class="store-brand">
+        <div class="store-brand-mark">SR</div>
+        <div>
+          <strong>SmartRetail</strong>
+          <span>Retail Intelligence Store</span>
+        </div>
+      </div>
+
+      <nav class="store-nav">
+        <button class="store-nav-link active" data-public-view="home">Trang chủ</button>
+        <button class="store-nav-link" data-public-view="products">Sản phẩm</button>
+      </nav>
+
+      <div class="store-actions">
+        <form id="publicHeaderSearchForm" class="header-search">
+          <div class="input-icon-wrap compact-input">
+            <button type="submit" class="inline-icon search-icon search-trigger" aria-label="Tìm kiếm"></button>
+            <input id="publicHeaderSearchInput" type="search" placeholder="Search" />
+          </div>
+        </form>
+        <button type="button" class="icon-btn" data-public-view="products" aria-label="Cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 2 2 2 2 0 0 0-2-2Zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2ZM6.2 6l.5 2H20l-1.6 6.4a2 2 0 0 1-1.94 1.5H9.15a2 2 0 0 1-1.94-1.52L4.15 3H2"/></svg>
+          <span id="publicCartCount" class="cart-count">0</span>
+        </button>
+        <button type="button" class="ghost-btn" data-open-login>Login</button>
+      </div>
+    </header>
+
+    <main class="store-main">
+      <section id="public-view-home" class="store-view active">
+        <div class="store-hero">
+          <div>
+            <span class="store-kicker">Global storefront</span>
+            <h1>Shop smarter with recommendations driven by your analytics pipeline.</h1>
+            <p>Explore the public storefront first. Without login, the home page highlights global best sellers, top countries, and frequently bought together rules generated from project data.</p>
+            <form id="publicSearchForm" class="hero-search">
+              <div class="input-icon-wrap">
+                <button type="submit" class="inline-icon search-icon search-trigger" aria-label="Tìm kiếm"></button>
+                <input id="publicSearchInput" type="search" placeholder="Tìm kiếm sản phẩm, StockCode..." />
+              </div>
+              <button type="submit" class="primary-btn">Khám phá</button>
+            </form>
+          </div>
+          <div id="publicHeroMetrics" class="hero-metric-grid"></div>
+        </div>
+
+        <section class="store-section two-column-section">
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Frequently bought together</span>
+                <h3>Global recommendation rules</h3>
+              </div>
+            </div>
+            <div id="publicRecommendationBlocks"></div>
+          </article>
+
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Top markets</span>
+                <h3>Countries generating the most revenue</h3>
+              </div>
+            </div>
+            <div id="publicTopMarkets"></div>
+          </article>
+        </section>
+      </section>
+
+      <section id="public-view-products" class="store-view">
+        <div class="page-hero compact-hero">
+          <h1>Sản phẩm</h1>
+          <p>Khám phá danh mục sản phẩm từ dữ liệu giao dịch và sản phẩm seed trong app.</p>
+          <form id="publicCatalogSearchForm" class="hero-search narrow-search">
+            <div class="input-icon-wrap">
+              <button type="submit" class="inline-icon search-icon search-trigger" aria-label="Tìm kiếm"></button>
+              <input id="publicCatalogSearchInput" type="search" placeholder="Tìm kiếm sản phẩm, mô tả, StockCode..." />
+            </div>
+            <button type="submit" class="ghost-btn">Tìm kiếm</button>
+          </form>
+        </div>
+
+        <div class="catalog-layout no-filter-layout"><div class="catalog-content">
+            <p id="publicCatalogMeta" class="section-meta">Đang tải sản phẩm...</p>
+            <div id="publicProductGrid" class="catalog-grid product-list-grid"></div>
+            <div id="publicProductPagination" class="pagination-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      </main>
+    <footer class="app-footer store-footer public-footer">
+      <div class="footer-brand-block">
+        <div class="store-brand-mark footer-mark">SR</div>
+        <div>
+          <h3>SmartRetail Public Storefront</h3>
+          <p>Không gian giới thiệu danh mục, thị trường nổi bật và các gợi ý mua kèm trước khi người dùng đăng nhập.</p>
+        </div>
+      </div>
+      <div class="footer-link-group">
+        <span class="section-kicker">Khám phá</span>
+        <span>Trang chủ</span>
+        <span>Sản phẩm</span>
+        <span>Đăng nhập demo</span>
+      </div>
+      <div class="footer-link-group">
+        <span class="section-kicker">Nổi bật</span>
+        <span>Top markets</span>
+        <span>Recommendation rules</span>
+        <span>Best sellers</span>
+      </div>
+      <div class="footer-link-group">
+        <span class="section-kicker">Bắt đầu</span>
+        <span>Tìm kiếm nhanh</span>
+        <span>Xem danh mục</span>
+        <span>Chuyển sang customer mode</span>
+      </div>
+    </footer>
+  </section>
+
+  <section id="customerShell" class="store-shell hidden">
+    <header class="store-header customer-header">
+      <div class="store-brand">
+        <div class="store-brand-mark">SR</div>
+        <div>
+          <strong>SmartRetail</strong>
+          <span id="customerWelcomeLine">Hello, shopper</span>
+        </div>
+      </div>
+
+      <nav class="store-nav">
+        <button class="store-nav-link active" data-customer-view="home">Trang chủ</button>
+        <button class="store-nav-link" data-customer-view="products">Sản phẩm</button>
+      </nav>
+
+      <div class="store-actions">
+        <form id="customerHeaderSearchForm" class="header-search">
+          <div class="input-icon-wrap compact-input">
+            <button type="submit" class="inline-icon search-icon search-trigger" aria-label="T&#236;m ki&#7871;m"></button>
+            <input id="customerHeaderSearchInput" type="search" placeholder="Search" />
+          </div>
+        </form>
+        <button type="button" class="icon-btn" data-customer-view="cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 2 2 2 2 0 0 0-2-2Zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2ZM6.2 6l.5 2H20l-1.6 6.4a2 2 0 0 1-1.94 1.5H9.15a2 2 0 0 1-1.94-1.52L4.15 3H2"/></svg>
+          <span id="customerCartCount" class="cart-count">0</span>
+        </button>
+        <button type="button" class="icon-btn" data-customer-view="profile" aria-label="Profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.33 0-8 1.67-8 5v1h16v-1c0-3.33-4.67-5-8-5Z"/></svg>
+        </button>
+        <button type="button" class="ghost-btn" data-logout>&#272;&#259;ng xu&#7845;t</button>
+      </div>
+    </header>
+
+    <main class="store-main">
+      <section id="customer-view-home" class="store-view active">
+        <div class="store-hero customer-hero-surface">
+          <div>
+            <span class="store-kicker">Customer storefront</span>
+            <h1 id="customerHeroTitle">Xin ch&#224;o, customer</h1>
+            <p>&#272;&#259;ng nh&#7853;p customer s&#7869; m&#7903; ra storefront &#273;&#432;&#7907;c c&#225; nh&#226;n h&#243;a b&#7857;ng country insight, basket rules, segment v&#224; churn badge.</p>
+            <div class="hero-pill-row">
+              <span id="customerSegmentBadge" class="segment-pill">Segment unknown</span>
+              <span id="customerChurnBadge" class="churn-pill low">Churn unknown</span>
+            </div>
+          </div>
+          <div id="customerHeroMetrics" class="hero-metric-grid"></div>
+        </div>
+
+        <section class="store-section two-column-section">
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Top products in your country</span>
+                <h3>Thông tin theo quốc gia integrated into storefront</h3>
+              </div>
+            </div>
+            <div id="customerCountryProducts" class="mini-product-grid"></div>
+          </article>
+
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Recommendations</span>
+                <h3>Frequently bought together and personalized bundles</h3>
+              </div>
+            </div>
+            <div id="customerHomeRecommendations"></div>
+          </article>
+        </section>
+
+
+      </section>
+
+      <section id="customer-view-products" class="store-view">
+        <div class="page-hero compact-hero">
+          <h1>Sản phẩm</h1>
+          <p>Danh mục đã được bổ sung recommendation widgets và quick add to cart.</p>
+          <form id="customerCatalogSearchForm" class="hero-search narrow-search">
+            <div class="input-icon-wrap">
+              <button type="submit" class="inline-icon search-icon search-trigger" aria-label="Tìm kiếm"></button>
+              <input id="customerCatalogSearchInput" type="search" placeholder="Tìm kiếm sản phẩm, mô tả, StockCode..." />
+            </div>
+            <button type="submit" class="ghost-btn">Tìm kiếm</button>
+          </form>
+        </div>
+
+        <div class="catalog-layout customer-layout no-filter-layout"><div class="catalog-content with-detail">
+            <div>
+              <p id="customerCatalogMeta" class="section-meta">Đang tải sản phẩm...</p>
+              <div id="customerProductGrid" class="catalog-grid product-list-grid"></div>
+              <div id="customerProductPagination" class="pagination-bar"></div>
+            </div>
+            <aside class="detail-rail">
+              <div class="soft-panel sticky-panel product-detail-panel">
+                <div class="section-heading-row compact detail-heading-row">
+                  <div>
+                    <span class="section-kicker">Product detail</span>
+                    <h3 id="customerProductTitle">Select a product</h3>
+                  </div>
+                  <div class="detail-panel-actions">
+                    <span id="customerProductCode" class="status-pill muted">Awaiting selection</span>
+                    <button type="button" class="detail-close-btn" data-clear-product-detail aria-label="Close product detail">x</button>
+                  </div>
+                </div>
+                <div class="detail-panel-scroll">
+                  <div id="customerProductDetail"></div>
+                  <div class="divider"></div>
+                  <div id="customerProductRecommendations"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="customer-view-cart" class="store-view">
+        <div class="two-column-section">
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Cart</span>
+                <h3>Selected items</h3>
+              </div>
+            </div>
+            <div id="customerCartItems"></div>
+            <div class="divider"></div>
+            <div id="customerCartRecommendations"></div>
+          </article>
+
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Checkout</span>
+                <h3>Create demo order</h3>
+              </div>
+            </div>
+            <div id="customerCartSummary"></div>
+            <form id="customerCheckoutForm" class="stack-form">
+              <div class="form-field">
+                <label class="form-label" for="customerCheckoutEmail">Email</label>
+                <input id="customerCheckoutEmail" type="email" placeholder="Email" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customerCheckoutCountry">Country</label>
+                <input id="customerCheckoutCountry" type="text" placeholder="Quốc gia" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customerCheckoutAddress">Shipping address</label>
+                <textarea id="customerCheckoutAddress" rows="3" placeholder="Shipping address" required></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customerCheckoutPayment">Payment method</label>
+                <select id="customerCheckoutPayment">
+                  <option value="demo_card">Demo card</option>
+                  <option value="bank_transfer">Bank transfer</option>
+                  <option value="cash_on_delivery">Cash on delivery</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customerCheckoutCustomerId">Customer ID (optional)</label>
+                <input id="customerCheckoutCustomerId" type="text" placeholder="CustomerID (optional)" />
+              </div>
+              <button type="submit" class="primary-btn">Place order</button>
+            </form>
+            <div id="customerCheckoutResult"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="customer-view-orders" class="store-view">
+        <section class="store-section">
+          <div class="section-heading-row">
+            <div>
+              <span class="section-kicker">Order history</span>
+              <h2>Orders for the current account</h2>
+            </div>
+            <button type="button" id="customerRefreshOrders" class="ghost-btn">Làm mới</button>
+          </div>
+          <div id="customerOrdersList"></div>
+        </section>
+      </section>
+
+      <section id="customer-view-profile" class="store-view">
+        <div class="two-column-section">
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Tài khoản</span>
+                <h3>Customer profile</h3>
+              </div>
+            </div>
+            <form id="customerProfileForm" class="stack-form">
+              <div class="form-field">
+                <label class="form-label" for="customerProfileEmail">Email</label>
+                <input id="customerProfileEmail" type="email" placeholder="Email" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customerProfileCountry">Country</label>
+                <input id="customerProfileCountry" type="text" placeholder="Quốc gia" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customerProfileAddress">Address</label>
+                <textarea id="customerProfileAddress" rows="3" placeholder="Address"></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="customerProfileCustomerId">Customer ID</label>
+                <input id="customerProfileCustomerId" type="text" placeholder="CustomerID" />
+              </div>
+              <button type="submit" class="primary-btn">Save profile</button>
+            </form>
+          </article>
+
+          <article class="soft-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Customer intelligence</span>
+                <h3>Segment and churn snapshot</h3>
+              </div>
+            </div>
+            <div id="customerProfileSummary"></div>
+            <div class="profile-actions">
+              <button type="button" class="ghost-btn" data-customer-view="orders">View all orders</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="app-footer store-footer customer-footer">
+      <div class="footer-brand-block">
+        <div class="store-brand-mark footer-mark">SR</div>
+        <div>
+          <h3>SmartRetail Customer Space</h3>
+          <p>Không gian dành cho khách hàng khám phá sản phẩm, theo dõi đơn hàng và nhận gợi ý dựa trên hành vi mua sắm.</p>
+        </div>
+      </div>
+      <div class="footer-link-group">
+        <span class="section-kicker">Tài khoản</span>
+        <span>Hồ sơ cá nhân</span>
+        <span>Lịch sử đơn hàng</span>
+        <span>Thông tin giao hàng</span>
+      </div>
+      <div class="footer-link-group">
+        <span class="section-kicker">Trải nghiệm</span>
+        <span>Tìm sản phẩm nhanh</span>
+        <span>Gợi ý theo thị trường</span>
+        <span>Chi tiết và bundle liên quan</span>
+      </div>
+      <div class="footer-link-group">
+        <span class="section-kicker">Hỗ trợ demo</span>
+        <span>Cập nhật profile để cá nhân hóa</span>
+        <span>Thêm vào giỏ và checkout</span>
+        <span>Xem segment và churn snapshot</span>
+      </div>
+    </footer>
+  </section>
+
+  <section id="adminWorkspace" class="admin-shell hidden">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">SmartRetail Ops</div>
+        <h2>B&#7843;ng &#273;i&#7873;u khi&#7875;n Admin</h2>
+        <p>Ph&#226;n t&#237;ch, v&#7853;n h&#224;nh, &#273;&#417;n h&#224;ng, s&#7843;n ph&#7849;m, ph&#226;n kh&#250;c, churn v&#224; qu&#7843;n l&#253; m&#244; h&#236;nh.</p>
+      </div>
+
+
+      <nav class="admin-nav">
+        <button class="admin-nav-link active" data-admin-view="dashboard">T&#7893;ng quan</button>
+        <button class="admin-nav-link" data-admin-view="recommendations">G&#7907;i &#253; SP</button>
+        <button class="admin-nav-link" data-admin-view="orders">&#272;&#417;n h&#224;ng</button>
+        <button class="admin-nav-link" data-admin-view="products">S&#7843;n ph&#7849;m</button>
+        <button class="admin-nav-link" data-admin-view="customers">Kh&#225;ch h&#224;ng</button>
+        <button class="admin-nav-link" data-admin-view="operations">D&#7919; li&#7879;u &amp; M&#244; h&#236;nh</button>
+      </nav>
+      <div class="admin-sidebar-actions">
+        <span id="adminBackendStatus" class="status-pill muted">Backend offline</span>
+        <button type="button" class="ghost-btn" data-logout>&#272;&#259;ng xu&#7845;t</button>
+      </div>
+      <div class="admin-profile-card">
+        <div class="admin-avatar">AD</div>
+        <div>
+          <strong id="adminIdentity">Qu&#7843;n tr&#7883; vi&#234;n</strong>
+          <p id="adminMeta">Kh&#244;ng gian ph&#226;n t&#237;ch</p>
+        </div>
+      </div>
+
+
+
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <p class="section-kicker">Role admin</p>
+          <h1 id="adminTitle">Tổng quan hệ thống</h1>
+        </div>
+        <form id="adminDashboardFilterForm" class="admin-topbar-form">
+          <select id="adminDashboardCountry"></select>
+          <input id="adminDashboardDateFrom" type="date" />
+          <input id="adminDashboardDateTo" type="date" />
+          <button type="submit" class="ghost-btn">Làm mới</button>
+        </form>
+        <div id="adminSuggestionTopbar" class="admin-topbar-suggestion hidden">
+          <form id="adminSuggestionForm" class="suggestion-filter-form admin-topbar-suggestion-form">
+            <input id="adminSuggestionSearch" type="search" placeholder="Tìm sản phẩm trong danh sách gợi ý" />
+            <select id="adminSuggestionCountry"></select>
+            <select id="adminSuggestionSegment"></select>
+            <button type="submit" class="ghost-btn">Cập nhật danh sách</button>
+          </form>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section id="admin-view-dashboard" class="admin-view active">
+          <div id="adminKpiRow" class="admin-kpi-row"></div>
+          <div class="admin-grid two-col-wide">
+            <article class="admin-panel wide-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Doanh thu theo quốc gia</span>
+                  <h3>Thị trường nổi bật và tỷ trọng đóng góp</h3>
+                </div>
+              </div>
+              <div id="adminRevenueChart"></div>
+            </article>
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Top sản phẩm toàn cục</span>
+                  <h3>Sản phẩm bán chạy</h3>
+                </div>
+              </div>
+              <div id="adminTopProducts"></div>
+            </article>
+          </div>
+          <div class="admin-grid two-col">
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Thông tin theo quốc gia</span>
+                  <h3>Top sản phẩm và bundle theo thị trường</h3>
+                </div>
+              </div>
+              <form id="adminCountryForm" class="inline-form">
+                <select id="adminCountrySelect"></select>
+                <button type="submit" class="ghost-btn">Tải dữ liệu</button>
+              </form>
+              <div id="adminCountryInsight"></div>
+            </article>
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Nguồn dữ liệu</span>
+                  <h3>Tình trạng sẵn sàng</h3>
+                </div>
+              </div>
+              <div id="adminDataSources"></div>
+            </article>
+          </div>
+          <article class="admin-panel report-panel admin-report-showcase">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Báo cáo thị trường</span>
+              </div>
+            </div>
+            <div class="report-figure-grid two-up">
+              <figure class="report-figure-card">
+                <img src="/report_assets/top_countries_merged.png" alt="Top countries merged report" />
+                <figcaption>
+                  <strong>Top countries overview</strong>
+                  <span>Figure tổng hợp cho dòng doanh thu theo quốc gia.</span>
+                </figcaption>
+              </figure>
+              <figure class="report-figure-card">
+                <img src="/report_assets/clean_data_visualization/clean_transactions_overview.png" alt="Clean transactions overview report" />
+                <figcaption>
+                  <strong>Clean transactions overview</strong>
+                  <span>Snapshot chất lượng và quy mô dữ liệu sau khi làm sạch.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </section>
+
+        <section id="admin-view-recommendations" class="admin-view">
+          <article class="admin-panel suggestion-hero-panel suggestion-hero-panel-compact">
+            <div class="suggestion-hero-copy compact-copy">
+              <span class="section-kicker">Phân tích bán lẻ thông minh</span>
+              <p id="adminSuggestionSummary">Danh sách sản phẩm ưu tiên được tổng hợp từ country insight, top products và phân khúc khách hàng trong dự án.</p>
+            </div>
+          </article>
+
+          <div id="adminSuggestionKpis" class="admin-kpi-row suggestion-kpi-row"></div>
+
+          <div class="admin-grid recommendation-layout">
+            <article class="admin-panel suggestion-list-panel">
+              <div class="section-heading-row compact suggestion-heading-grid">
+                <div>
+                  <span class="section-kicker">Danh mục khuyến nghị</span>
+                  <h3>Những sản phẩm nên ưu tiên giới thiệu</h3>
+                </div>
+                <p class="suggestion-side-note">Danh sách được xếp từ country top products, segment top products và top products toàn cục của dự án.</p>
+              </div>
+              <div id="adminSuggestionList"></div>
+            </article>
+
+            <article class="admin-panel suggestion-reason-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Goc nhin kinh doanh</span>
+                  <h3>Vi sao danh sach nay hop ly</h3>
+                </div>
+              </div>
+              <div id="adminSuggestionReasons"></div>
+            </article>
+          </div>
+
+          <article class="admin-panel suggestion-table-panel">
+            <div class="section-heading-row compact suggestion-heading-grid">
+              <div>
+                <span class="section-kicker">Bảng gợi ý</span>
+                <h3>Danh sách gợi ý đầy đủ</h3>
+              </div>
+              <p class="suggestion-side-note">Phù hợp để trích xuất sang slide hoặc sử dụng như danh sách tham chiếu khi trình bày.</p>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="suggestion-table">
+                <thead>
+                  <tr>
+                    <th>Hang</th>
+                    <th>Sản phẩm</th>
+                    <th>Ma</th>
+                    <th>Doanh thu</th>
+                    <th>Số lượng</th>
+                    <th>Khách mua ước tính</th>
+                  </tr>
+                </thead>
+                <tbody id="adminSuggestionTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="admin-view-orders" class="admin-view">
+          <article class="admin-panel">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Quản lý đơn hàng</span>
+                <h3>Theo dõi trạng thái, quốc gia và phân khúc</h3>
+              </div>
+            </div>
+            <form id="adminOrdersFilterForm" class="admin-order-filters">
+              <select id="adminOrdersStatus">
+                <option value="">Tất cả trạng thái</option>
+                <option value="pending">pending</option>
+                <option value="paid">paid</option>
+                <option value="shipping">shipping</option>
+                <option value="done">done</option>
+              </select>
+              <input id="adminOrdersCountryFilter" type="text" placeholder="Quốc gia" />
+              <input id="adminOrdersSegmentFilter" type="text" placeholder="Phân khúc" />
+              <button type="submit" class="ghost-btn">Áp dụng bộ lọc</button>
+            </form>
+            <div id="adminOrderSummary"></div>
+            <div class="divider"></div>
+            <div id="adminOrdersList"></div>
+          </article>
+        </section>
+
+        <section id="admin-view-products" class="admin-view">
+          <div class="admin-grid two-col">
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Quản lý sản phẩm</span>
+                  <h3>Tạo mới hoặc chỉnh sửa danh mục</h3>
+                </div>
+              </div>
+              <form id="adminProductForm" class="stack-form">
+                <input id="adminProductStockCode" type="text" placeholder="StockCode" required />
+                <input id="adminProductName" type="text" placeholder="Tên" required />
+                <textarea id="adminProductDescription" rows="3" placeholder="Mô tả" required></textarea>
+                <div class="split-three">
+                  <input id="adminProductPrice" type="number" min="0.01" step="0.01" placeholder="Giá" required />
+                  <input id="adminProductRating" type="number" min="0" max="5" step="0.1" placeholder="Đánh giá" value="4.0" />
+                  <input id="adminProductReviewCount" type="number" min="0" step="1" placeholder="Số lượt đánh giá" value="0" />
+                </div>
+                <input id="adminProductCountries" type="text" placeholder="Quốc gia (tách bởi dấu phẩy)" />
+                <input id="adminProductImageUrl" type="text" placeholder="URL ảnh (tùy chọn)" />
+                <label class="check-item"><input id="adminProductBestSeller" type="checkbox" /> Bán chạy</label>
+                <div class="button-row">
+                  <button type="submit" class="primary-btn">Lưu sản phẩm</button>
+                  <button type="button" id="adminProductReset" class="ghost-btn">Đặt lại</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Danh sách danh mục</span>
+                  <h3>Danh sách sản phẩm có tìm kiếm</h3>
+                </div>
+              </div>
+              <form id="adminProductSearchForm" class="inline-form">
+                <input id="adminProductSearch" type="search" placeholder="Tìm theo tên sản phẩm hoặc StockCode" />
+                <button type="submit" class="ghost-btn">Tìm kiếm</button>
+              </form>
+              <div id="adminProductsList" class="catalog-grid admin-product-grid"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="admin-view-customers" class="admin-view">
+          <div class="admin-grid two-col">
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Phân khúc khách hàng</span>
+                  <h3>Tổng quan cụm RFM</h3>
+                </div>
+              </div>
+              <div id="adminSegmentsList"></div>
+            </article>
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Chi tiết phân khúc</span>
+                  <h3 id="adminSegmentTitle">Chọn một phân khúc</h3>
+                </div>
+              </div>
+              <div id="adminSegmentDetail"></div>
+            </article>
+          </div>
+
+          <div class="admin-grid two-col">
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Khám phá luật giỏ hàng</span>
+                  <h3>Tìm luật A đến B</h3>
+                </div>
+              </div>
+              <form id="adminBasketRulesForm" class="admin-order-filters">
+                <div class="form-field">
+                  <label class="form-label" for="adminBasketCountry">Phạm vi quốc gia</label>
+                  <select id="adminBasketCountry"></select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="adminBasketConfidence">Confidence tối thiểu</label>
+                  <input id="adminBasketConfidence" type="number" min="0" max="1" step="0.05" value="0.2" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="adminBasketLift">Lift tối thiểu</label>
+                  <input id="adminBasketLift" type="number" min="0" step="0.1" value="1.0" />
+                </div>
+                <button type="submit" class="ghost-btn">Khám phá</button>
+              </form>
+              <div id="adminBasketRules"></div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="section-heading-row compact">
+                <div>
+                  <span class="section-kicker">Dự đoán churn</span>
+                  <h3>Điểm rủi ro và Customer 360</h3>
+                </div>
+              </div>
+              <form id="adminChurnForm" class="stack-form">
+                <input id="adminChurnCustomerId" type="text" placeholder="CustomerID" />
+                <input id="adminChurnCountry" type="text" placeholder="Quốc gia (nhập tay)" />
+                <div class="split-three">
+                  <input id="adminChurnRecency" type="number" min="0" step="0.1" placeholder="Recency" />
+                  <input id="adminChurnFrequency" type="number" min="0" step="0.1" placeholder="Frequency" />
+                  <input id="adminChurnMonetary" type="number" min="0" step="0.1" placeholder="Monetary" />
+                  <input id="adminChurnAov" type="number" min="0" step="0.1" placeholder="Giá trị đơn hàng TB" />
+                  <input id="adminChurnBasketSize" type="number" min="0" step="0.1" placeholder="Kích thước giỏ hàng TB" />
+                </div>
+                <div class="button-row">
+                  <button type="submit" class="primary-btn">Dự đoán churn</button>
+                  <button type="button" id="adminCustomer360Button" class="ghost-btn">Tải Customer 360</button>
+                </div>
+              </form>
+              <div id="adminChurnResult"></div>
+              <div class="divider"></div>
+              <div id="adminCustomer360"></div>
+            </article>
+          </div>
+          <article class="admin-panel report-panel admin-report-showcase">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Báo cáo phân khúc</span>
+                <h3>Cluster, RFM và customer pattern visuals</h3>
+              </div>
+            </div>
+            <div class="report-figure-grid two-up segment-report-grid">
+              <figure class="report-figure-card">
+                <img src="/report_assets/rfm_distributions_merged.png" alt="RFM distributions report" />
+                <figcaption>
+                  <strong>RFM distributions</strong>
+                  <span>Phan bo recency, frequency va monetary giua cac nhom.</span>
+                </figcaption>
+              </figure>
+              <figure class="report-figure-card">
+                <img src="/report_assets/frequency_monetary_cluster_merged.png" alt="Frequency monetary cluster report" />
+                <figcaption>
+                  <strong>Frequency vs monetary</strong>
+                  <span>Tách nhóm giá trị cao và nhóm có nguy cơ rời bỏ.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </section>
+
+        <section id="admin-view-operations" class="admin-view">
+          <article class="admin-panel report-panel admin-report-showcase">
+            <div class="section-heading-row compact">
+              <div>
+                <span class="section-kicker">Báo cáo mô hình</span>
+                <h3>Model selection, ROC va feature importance</h3>
+              </div>
+            </div>
+            <div class="report-figure-grid two-up">
+              <figure class="report-figure-card">
+                <img src="/report_assets/k_selection_merged.png" alt="K selection report" />
+                <figcaption>
+                  <strong>K selection</strong>
+                  <span>Figure giải thích vì sao mô hình segmentation chọn k = 4.</span>
+                </figcaption>
+              </figure>
+              <figure class="report-figure-card">
+                <img src="/report_assets/modeling/model_comparison.png" alt="Model comparison report" />
+                <figcaption>
+                  <strong>Model comparison</strong>
+                  <span>So sánh các mô hình churn để chọn best model.</span>
+                </figcaption>
+              </figure>
+              <figure class="report-figure-card">
+                <img src="/report_assets/modeling/roc_curves.png" alt="ROC curves report" />
+                <figcaption>
+                  <strong>ROC curves</strong>
+                  <span>Đánh giá khả năng phân biệt giữa churn và non-churn.</span>
+                </figcaption>
+              </figure>
+              <figure class="report-figure-card">
+                <img src="/report_assets/modeling/feature_importance_best_model.png" alt="Feature importance report" />
+                <figcaption>
+                  <strong>Feature importance</strong>
+                  <span>Cac bien anh huong lon nhat den churn prediction.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <div id="loginOverlay" class="login-overlay hidden">
+    <div class="login-card">
+      <button type="button" class="close-login" data-close-login aria-label="Close login">x</button>
+      <span class="section-kicker">Demo login</span>
+      <h2>Choose role to continue</h2>
+      <p class="muted-copy">Customer role opens the storefront. Vai trò admin opens analytics and operations.</p>
+      <div class="role-picker-row">
+        <button type="button" class="role-choice active" data-role-pick="customer">Customer</button>
+        <button type="button" class="role-choice" data-role-pick="admin">Admin</button>
+      </div>
+      <form id="loginForm" class="stack-form login-form-grid">
+        <div class="split-two">
+          <div class="form-field">
+            <label class="form-label" for="loginRole">Role</label>
+            <select id="loginRole">
+              <option value="customer">Customer</option>
+              <option value="admin">Admin / Marketing / Sales</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="demo@smartretail.local" required />
+          </div>
+        </div>
+        <div class="split-two">
+          <div class="form-field">
+            <label class="form-label" for="loginCountry">Country</label>
+            <input id="loginCountry" type="text" placeholder="Quốc gia" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="loginCustomerId">Customer ID</label>
+            <input id="loginCustomerId" type="text" placeholder="CustomerID" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="loginAddress">Address</label>
+          <textarea id="loginAddress" rows="4" placeholder="Address"></textarea>
+        </div>
+        <button type="submit" class="primary-btn wide-btn">Enter workspace</button>
+      </form>
+      <p id="loginRoleHint" class="section-meta">Customer role saves a demo profile and redirects into the storefront.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

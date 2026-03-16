@@ -1,0 +1,22 @@
+[project]
+name = "smartretail-backend"
+version = "0.1.0"
+description = "Backend skeleton for the Smart Retail Analytics demo application."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.35,<1.0",
+  "sqlalchemy>=2.0,<3.0",
+  "pydantic-settings>=2.10,<3.0",
+  "email-validator>=2.2,<3.0",
+  "joblib>=1.5,<2.0",
+  "pandas>=2.2,<3.0",
+  "scikit-learn>=1.5,<2.0",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

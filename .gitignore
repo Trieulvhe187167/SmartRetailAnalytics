@@ -50,3 +50,7 @@ htmlcov/
 .qodo/
 .DS_Store
 Thumbs.db
+
+backend/app_data/*.db
+backend/.venv/
+
